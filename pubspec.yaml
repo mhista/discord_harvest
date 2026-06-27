@@ -1,0 +1,14 @@
+name: discord_harvest
+description: Discord server finder — Disboard + note.com scraper with Excel export
+version: 3.0.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  relic: ^0.4.0
+  http: ^1.2.0
+  html: ^0.15.4
+
+dev_dependencies:
+  lints: ^3.0.0

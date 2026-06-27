@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+
+  # ── Cloudflare bypass proxy ──────────────────────────────────────────────────
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=info
+    # Remove the ports block below if you don't need direct access to FlareSolverr
+    ports:
+      - "8191:8191"
+
+  # ── Discord Harvest app ──────────────────────────────────────────────────────
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      # Points to the flaresolverr service name inside Docker's internal network
+      - FLARESOLVERR_URL=http://flaresolverr:8191/v1
+      # Set to true to enable the note.com tab
+      - NOTE_ENABLED=false
+    depends_on:
+      - flaresolverr

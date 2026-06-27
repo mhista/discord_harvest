@@ -1,0 +1,8 @@
+# Ignore local dart tooling and build files
+.dart_tool/
+.git/
+.github/
+build/
+Dockerfile
+.dockerignore
+*.xlsx
